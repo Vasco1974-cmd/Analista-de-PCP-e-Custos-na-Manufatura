@@ -28,7 +28,7 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Source Sans 3",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 h1,h2,.kv{font-family:Sora,"Source Sans 3",system-ui,sans-serif}
-.hd{background:var(--hd);color:#fff;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding:14px 20px}
+.hd{position:sticky;top:0;z-index:40;background:var(--hd);color:#fff;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding:14px 20px}
 [hidden]{display:none!important}
 .logo{background:#fff;border-radius:10px;padding:6px 12px;display:flex;text-decoration:none}
 .ho{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:6px}
@@ -65,9 +65,9 @@ h1,h2,.kv{font-family:Sora,"Source Sans 3",system-ui,sans-serif}
 .sub a:hover{background:rgba(255,255,255,.12)}
 .sub a[aria-current=true]{background:var(--g2);color:#0b3a2b;border-color:transparent}
 .sub a:focus-visible{outline:3px solid var(--g2);outline-offset:2px}
-.secw{scroll-margin-top:calc(var(--fzh,0px) + 56px)}
+.secw{scroll-margin-top:calc(var(--hdh,0px) + var(--fzh,0px) + 56px)}
 #sec-ocorrencias{min-height:calc(100vh - 150px)}
-.st{display:inline-block;font-size:1.05rem;margin:20px 2px 12px;padding:7px 22px;border-radius:12px;background:var(--rb);color:#fff;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.st{display:block;text-align:left;font-size:1.05rem;margin:20px 0 12px;padding:7px 22px;border-radius:12px;background:var(--rb);color:#fff;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
 .ph{color:var(--muted)}
 .ph p{margin:0}
 .tabs a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--g2);outline-offset:2px}
@@ -85,8 +85,8 @@ select,input,textarea{font:inherit;color:var(--ink);background:var(--field);bord
 .seg button[aria-pressed=true]{background:var(--g1);color:#fff;font-weight:600}
 .muted{color:var(--muted)}
 .info{margin:10px 2px 14px;color:var(--muted)}
-.fz{position:sticky;top:0;z-index:30;background:var(--bg)}.fz:has(.bar:not([hidden])){padding:8px 0 0;box-shadow:0 6px 10px -8px rgba(0,0,0,.5)}.fz .info{margin:8px 2px 8px}
-#pg-producao .psub{top:var(--fzh,0px);z-index:25}
+.fz{position:sticky;top:var(--hdh,0px);z-index:30;background:var(--bg)}.fz:has(.bar:not([hidden])){padding:8px 0 0;box-shadow:0 6px 10px -8px rgba(0,0,0,.5)}.fz .info{margin:8px 2px 8px}
+#pg-producao .psub{top:calc(var(--hdh,0px) + var(--fzh,0px));z-index:25}
 .info b{color:var(--ink)}
 .empty{text-align:center;padding:48px 16px}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px}
@@ -292,6 +292,8 @@ summary{cursor:pointer;font-weight:600}
 .lgb h2{margin:0}.lgb label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--muted)}
 .lgb input{font:inherit;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .lg-err{min-height:1.2em;color:var(--bad,#e5484d);font-size:.85rem}.lg-a{display:flex;gap:8px;justify-content:flex-end}
+.kmb{margin-bottom:16px}.kmb .mbr{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:12px}.kmb .mbr>div{display:flex;flex-direction:column;gap:2px}.kmb .mbr b{font-size:1.35rem}.kmb .mbr small{color:var(--muted)}.mbb{display:flex;height:16px;border-radius:8px;overflow:hidden;background:var(--line)}.mbb i{display:block;height:100%}.mbl{display:flex;gap:16px;flex-wrap:wrap;margin:8px 0;font-size:.82rem;color:var(--muted)}.mbl i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+.ockpis{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))!important}
 .kq{display:flex;flex-wrap:wrap;gap:8px 18px;margin:6px 0 8px}.kq label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:.9rem;color:var(--ink)}.kq input{accent-color:var(--g1);width:16px;height:16px}
 .hub-t{margin:6px 0 14px}.hub{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;max-width:1200px}@media (max-width:900px){.hub{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
 .hub a{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-top:5px solid var(--g1);border-radius:14px;padding:16px 14px;min-height:118px}
@@ -302,6 +304,7 @@ summary{cursor:pointer;font-weight:600}
 .psub a[aria-current=true]{background:var(--g2);color:#0b3a2b}
 #home{text-decoration:none;display:inline-block}
 .dro-bar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:8px 0}.dro-k{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:12px 0}#pg-dro .card{margin-bottom:12px}.dro-tw table{font-size:.74rem}.dro-tw th,.dro-tw td{padding:4px 7px!important}.dro-tw td:first-child,.dro-tw th:first-child{min-width:150px;max-width:190px;white-space:normal}.dro-tw th.r{font-size:.72rem}.dro-tw td.r,.dro-tw th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.dro-tw tr.sec td{font-weight:700;background:var(--bgc,rgba(127,127,127,.12))}.dro-tw tr.tot td{font-weight:700;border-top:1px solid var(--line)}.dro-tw td.neg{color:var(--bad)}.dro-tw td:first-child,.dro-tw th:first-child{position:sticky;left:0;background:var(--card,#fff)}.dro-tw tr.sec td:first-child{background:var(--bgc,rgba(127,127,127,.12))}.dro-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.dro-tabs .dt.on{outline:2px solid var(--g1)}.dro-tw{overflow:auto;max-height:70vh}.dro-tw td.n{text-align:right;font-variant-numeric:tabular-nums}.dro-tw th{position:sticky;top:0;background:var(--card,#fff)}
+.kpis.k2.wsp{grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch}.kpis.k2.wsp>.card{display:flex;flex-direction:column}.kpis.k2.wsp .qdd .qr b{font-size:.9rem;white-space:nowrap}.kpis.k2.wsp .qdd .qr .dl{display:block;width:fit-content;margin:4px auto 0;white-space:nowrap}.kpis.k2.wsp .qsp .qr{margin-top:14px}@media (max-width:1000px){.kpis.k2.wsp{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .qdd .qr b{font-size:1.02rem}
 </style>
 </head>
@@ -342,7 +345,7 @@ summary{cursor:pointer;font-weight:600}
     <h2 class="hub-t">Escolha uma opção</h2>
     <div class="hub">
       <a href="#upload"><span class="hi">⬆</span><b>Upload dos arquivos</b><small>Carregar planilhas e gerar o relatório executivo</small></a>
-      <a href="#producao"><span class="hi">⚙</span><b>Produção</b><small>Avanço físico, KPI’s e ocorrências</small></a>
+      <a href="#producao"><span class="hi">⚙</span><b>Produção</b><small>Avanço físico, KPI’s e fatos relevantes</small></a>
       <a href="#logistica"><span class="hi">🚚</span><b>Logística</b><small>Carregamentos e indicadores logísticos</small></a>
       <a href="#projecao"><span class="hi">📈</span><b>Projeção</b><small>Projeção mensal × realizado</small></a>
       <a href="#dro"><span class="hi">R$</span><b>DRO</b><small>Demonstrativo de Resultado Operacional</small></a>
@@ -374,7 +377,7 @@ summary{cursor:pointer;font-weight:600}
   </section>
 
   <section id="pg-producao" hidden>
-    <nav class="psub" id="psub" aria-label="Seções da Produção"><a href="#producao-avanco" data-s="avanco">Avanço Físico</a><a href="#producao-kpis" data-s="kpis">KPI’s</a><a href="#producao-ocorrencias" data-s="ocorrencias">Ocorrências</a></nav>
+    <nav class="psub" id="psub" aria-label="Seções da Produção"><a href="#producao-avanco" data-s="avanco">Avanço Físico</a><a href="#producao-kpis" data-s="kpis">KPI’s</a><a href="#producao-ocorrencias" data-s="ocorrencias">Fatos Relevantes</a></nav>
     <div class="secw" id="sec-avanco"><h2 class="st">Avanço Físico</h2>
     <div class="kpis" id="kp"></div>
     <div class="grid">
@@ -414,11 +417,9 @@ summary{cursor:pointer;font-weight:600}
           </div><div class="ch"><canvas id="kg4"></canvas></div></div>
       </div>
     </div>
-    <div class="secw" id="sec-ocorrencias"><h2 class="st">Ocorrências</h2>
-      <div class="card ocbar">
-        <button class="btn sm" id="ocReset" type="button">Resetar</button>
-        <span class="occtx" id="ocCtx" aria-live="polite"></span>
-      </div>
+    <div class="secw" id="sec-ocorrencias"><h2 class="st">Fatos Relevantes</h2>
+      <div class="ksec">Balanço de massa · período selecionado</div>
+      <div class="card kmb" id="kMb"></div>
       <div class="ockpis" id="ocK"></div>
       <div class="card ocsec">
         <div class="och">
@@ -1008,9 +1009,10 @@ function drawPj(){
   note.textContent='Projeção da planilha de Projeção Mensal comparada ao biometano real da planilha de Produção'+(META.j?' · projeção atualizada em '+fd(META.j.t):'')+'. Atingimento = real ÷ projeção até o último dia com dado real'+(lastReal!=null?' ('+isoBR(n2i(lastReal))+')':'')+'.';
   const kc=(l,v,sub)=>`<div class="card kcd"><div class="kl">${l}</div><div class="kv">${v}</div><div class="kp">${sub}</div></div>`;
   const aT=ating(T.re,T.pjR);
-  k.innerHTML=kc('Projeção do ano · '+pjY,fmt(T.pj/1e6,2)+' mi m³','Soma dos 12 meses')+kc('Real acumulado',fmt(T.re/1e6,2)+' mi m³','Até '+(lastReal!=null?isoBR(n2i(lastReal)):'—'))+kc('Projeção até a última data real',fmt(T.pjR/1e6,2)+' mi m³','Mesmo período do real')+kc('Atingimento acumulado',aT==null?'—':fmt(aT,1)+'%',aT==null?'':(aT>=100?'Acima da projeção':'Abaixo da projeção'));
-  const rows=M.map((x,i)=>{const a=ating(x.re,x.pjR);return`<tr><td>${MS[i]}/${String(pjY).slice(2)}</td><td class="r">${x.hasP?fmt(x.pj):'—'}</td><td class="r">${x.hasP?fmt(x.pv):'—'}</td><td class="r">${x.hasP?fmt(x.pi):'—'}</td><td class="r">${x.hasR?fmt(x.re):'—'}</td><td class="r">${x.hasR?fmt(x.pjR):'—'}</td><td class="r${a!=null&&a<100?' neg':''}">${a==null?'—':fmt(a,1)+'%'}</td><td class="r${x.hasR&&x.re-x.pjR<0?' neg':''}">${x.hasR?fmt(x.re-x.pjR):'—'}</td></tr>`}).join('');
-  t.innerHTML='<table><thead><tr><th>Mês</th><th class="r">Projeção do mês (m³)</th><th class="r">Veicular</th><th class="r">Industrial</th><th class="r">Real (m³)</th><th class="r">Projeção até o último dia real</th><th class="r">Atingimento</th><th class="r">Desvio (m³)</th></tr></thead><tbody>'+rows+`<tr class="tot"><td>Total</td><td class="r">${fmt(T.pj)}</td><td class="r">${fmt(M.reduce((a,x)=>a+x.pv,0))}</td><td class="r">${fmt(M.reduce((a,x)=>a+x.pi,0))}</td><td class="r">${fmt(T.re)}</td><td class="r">${fmt(T.pjR)}</td><td class="r">${aT==null?'—':fmt(aT,1)+'%'}</td><td class="r">${fmt(T.re-T.pjR)}</td></tr></tbody></table>`;
+  k.innerHTML=kc('Projeção do ano · '+pjY,fmt(T.pj/1e6,2)+' mi m³','Soma dos 12 meses')+kc('Real acumulado',fmt(T.re/1e6,2)+' mi m³','Até '+(lastReal!=null?isoBR(n2i(lastReal)):'—'))+kc('Projeção até a última data real',fmt(T.pjR/1e6,2)+' mi m³','Mesmo período do real')+kc('Atingimento acumulado',aT==null?'—':fmt(aT,1)+'%',aT==null?'':(aT>=100?'Acima da projeção':'Abaixo da projeção'))
+   +(()=>{const ac=M.map(x=>x.hasR?ating(x.re,x.pjR):null).filter(v=>v!=null).map(v=>100-Math.abs(v-100));const mm=ac.length?ac.reduce((a,b)=>a+b,0)/ac.length:null;return kc('Acurácia da projeção',mm==null?'—':fmt(mm,1)+'%','Média dos '+ac.length+' meses com realizado')})();
+  const rows=M.map((x,i)=>{const a=ating(x.re,x.pjR);return`<tr><td>${MS[i]}/${String(pjY).slice(2)}</td><td class="r">${x.hasP?fmt(x.pj):'—'}</td><td class="r">${x.hasP?fmt(x.pv):'—'}</td><td class="r">${x.hasP?fmt(x.pi):'—'}</td><td class="r">${x.hasR?fmt(x.re):'—'}</td><td class="r">${x.hasR?fmt(x.pjR):'—'}</td><td class="r${a!=null&&a<100?' neg':''}">${a==null?'—':fmt(a,1)+'%'}</td><td class="r">${a==null?'—':fmt(100-Math.abs(a-100),1)+'%'}</td><td class="r${x.hasR&&x.re-x.pjR<0?' neg':''}">${x.hasR?fmt(x.re-x.pjR):'—'}</td></tr>`}).join('');
+  t.innerHTML='<table><thead><tr><th>Mês</th><th class="r">Projeção do mês (m³)</th><th class="r">Veicular</th><th class="r">Industrial</th><th class="r">Real (m³)</th><th class="r">Projeção até o último dia real</th><th class="r">Atingimento</th><th class="r">Acurácia</th><th class="r">Desvio (m³)</th></tr></thead><tbody>'+rows+`<tr class="tot"><td>Total</td><td class="r">${fmt(T.pj)}</td><td class="r">${fmt(M.reduce((a,x)=>a+x.pv,0))}</td><td class="r">${fmt(M.reduce((a,x)=>a+x.pi,0))}</td><td class="r">${fmt(T.re)}</td><td class="r">${fmt(T.pjR)}</td><td class="r">${aT==null?'—':fmt(aT,1)+'%'}</td><td class="r">${aT==null?'—':fmt(100-Math.abs(aT-100),1)+'%'}</td><td class="r">${fmt(T.re-T.pjR)}</td></tr></tbody></table><p class="muted">Acurácia = 100% − |atingimento − 100%|: quanto o realizado ficou perto da projeção, para mais ou para menos.</p>`;
   mk('pj1',{data:{labels:MS,datasets:[
     {type:'bar',label:'Projeção',data:M.map(x=>x.hasP?x.pj:null),backgroundColor:cv('--prev'),borderRadius:3,noglow:true},
     {type:'bar',label:'Real',data:M.map(x=>x.hasR?x.re:null),backgroundColor:cv('--g1'),borderRadius:3,noglow:true,lbl:true,lblSize:10,lblColor:cv('--ink'),lblFmt:v=>cp(v)}]},
@@ -1091,8 +1093,9 @@ function ocKpis(){
   const card=(l,v,cls,chip,f1,f2)=>`<div class="card okc ${cls}"><div class="ol">${l}</div><div class="ov"><span>${v}</span>${chip}</div><div class="of"><span>${f1}</span><b>${f2}</b></div></div>`;
   $('#ocK').innerHTML=card('Horas Paradas por Ocorrência',fmt(h,2)+' h','rs','<span class="och2">'+hhmm(h)+'</span>','Total de eventos registrados:',fmt(or.length)+' ocorrências')
     +card('Produção Média Biometano / Hora',fmt(avgH,2)+' m³/h','gr','','Base 24:00/dia (média diária):',fmt(avgD,2)+' m³/dia')
-    +card('Perda de Produção Estimada',fmt(lost)+' m³','am','',fmt(h,2)+' h × '+fmt(avgH,2)+' m³/h','Volume não produzido');
-  $('#ocCtx').innerHTML=dr.length?`Exibindo janela: <b>${isoBR(dr[0][0])} a ${isoBR(dr[dr.length-1][0])}</b> · ${fmt(pr.length)} dias analisados · Volume total produzido: <b>${fmt(prod)} m³</b>`:'Sem dados no período.';
+    +card('Perda de Produção Estimada',fmt(lost)+' m³','am','',fmt(h,2)+' h × '+fmt(avgH,2)+' m³/h','Volume não produzido')
+    +(()=>{const hp=pr.length*24,av=hp>0?(1-h/hp)*100:null;return card('Disponibilidade da Planta',av==null?'n/d':fmt(av,1)+'%','gr','','Horas disponíveis ÷ horas do período:',av==null?'—':fmt(hp-h,1)+' h de '+fmt(hp)+' h')})();
+  if($('#ocCtx'))$('#ocCtx').innerHTML=dr.length?`Exibindo janela: <b>${isoBR(dr[0][0])} a ${isoBR(dr[dr.length-1][0])}</b> · ${fmt(pr.length)} dias analisados · Volume total produzido: <b>${fmt(prod)} m³</b>`:'Sem dados no período.';
 }
 const ocLbl={id:'ocLbl',afterDatasetsDraw(c){
   const n=c.data.labels.length;if(n>62)return;
@@ -1139,7 +1142,7 @@ function ocBar(){
       scales:{x:{beginAtZero:true,max:Math.min(100,Math.ceil((Math.max(...pc,10)+12)/10)*10),ticks:{callback:v=>v+'%'}},y:{grid:{display:false},ticks:{autoSkip:false}}}}});
 }
 function ocBind(){
-  $('#ocReset').onclick=()=>{Object.assign(OCS,{dim:'causa',metric:'hours',hide:false});$('#ocDim').value='causa';$('#ocMetric').value='hours';$('#ocHide').checked=false;drawOc()};
+  if($('#ocReset'))$('#ocReset').onclick=()=>{Object.assign(OCS,{dim:'causa',metric:'hours',hide:false});$('#ocDim').value='causa';$('#ocMetric').value='hours';$('#ocHide').checked=false;drawOc()};
   $('#ocDim').onchange=e=>{OCS.dim=e.target.value;ocBar()};
   $('#ocMetric').onchange=e=>{OCS.metric=e.target.value;ocBar()};
   $('#ocHide').onchange=e=>{OCS.hide=e.target.checked;ocBar()};
@@ -1240,8 +1243,19 @@ function kpiCompute(map,Y){
   return{yrs,m:mo.map(r=>r.map(f)),y:yr.map(f),cur:lm,partial:dy.length?last<Date.UTC(ly,lm+1,0)/D:false,n:days.length,first:days[0],last:lastAll,src:(KP&&KP.size?(META.k&&META.k.f)||'planilha de KPI’s':'planilha de Produção (aba Real)')};
 }
 let KQ='pu',KE='ef';
+function drawMb(){
+  const el=$('#kMb'),A=span(),Q=qddMap();let nb=0,e=0,pg=0,re=0,rt=0,xo=0,xd=0;
+  if(Q&&P)for(let n=A.s;n<=A.ce;n++){const q=Q.get(n),r=P.get(n);if(r&&r.tot>0){rt+=r.tot;if(q&&q.rg>1000&&q.pr>0){nb++;e+=q.rg;pg+=q.pr;re+=r.tot}else{xo+=r.tot;xd++}}}
+  if(!nb){el.innerHTML='<p class="muted">Sem dados para o balanço neste período. Requer Regenera (biogás) e “Progressão Biometano Gás Verde (Sem Perdas)” na aba Real da planilha de Produção.</p>';return}
+  const loss=pg-re,rest=e-pg,m=v=>fmt(v/1e6,2),pc2=v=>fmt(v/e*100,1)+'%',w=v=>Math.max(0,v/e*100).toFixed(2);
+  el.innerHTML=`<div class="mbr"><div><span class="ql">Entrada · biogás (Regenera)</span><b>${m(e)} mm³</b><small>100%</small></div><div><span class="ql">Biometano teórico (sem perdas)</span><b>${m(pg)} mm³</b><small>${pc2(pg)} da entrada</small></div><div><span class="ql">Biometano real produzido</span><b>${m(rt)} mm³</b><small>${pc2(re)} da entrada</small></div><div><span class="ql">Perdas de processo</span><b style="color:var(--bad)">${m(loss)} mm³</b><small>${fmt(loss/pg*100,1)}% do teórico</small></div><div><span class="ql">Demais (CO₂ separado / off-gas)</span><b>${m(rest)} mm³</b><small>${pc2(rest)} da entrada</small></div></div>
+  <div class="mbb" role="img" aria-label="Distribuição do biogás de entrada"><i style="width:${w(re)}%;background:var(--g1)" title="Biometano real"></i><i style="width:${w(loss)}%;background:var(--bad)" title="Perdas"></i><i style="width:${w(rest)}%;background:var(--prev)" title="Demais"></i></div>
+  <div class="mbl"><span><i style="background:var(--g1)"></i>Biometano real</span><span><i style="background:var(--bad)"></i>Perdas de processo</span><span><i style="background:var(--prev)"></i>Demais (CO₂ separado / off-gas)</span></div>
+  <p class="muted">Base: ${fmt(nb)} dias com Regenera, progressão sem perdas e biometano real lançados. Perdas = biometano teórico − biometano real (nos mesmos dias).${xd?` O biometano real total inclui ${fmt(xd)} dia(s) (${m(xo)} mm³) sem Regenera ou progressão lançados, que ficam fora das comparações e percentuais.`:''} “Demais” é o biogás que não vira biometano (CO₂ removido e off-gas), por diferença.</p>`;
+}
 document.addEventListener('change',e=>{if(e.target.name==='kq'){KQ=e.target.value;drawKpi()}else if(e.target.name==='ke'){KE=e.target.value;drawKpi()}});
 function drawKpi(){
+  drawMb();
   const K=kpiGet(S.y),[y0,y1]=K.yrs,pmo=S.per==='mes',cur=pmo?S.m-1:K.cur,ys=pmo?[K.m[0][cur],K.m[1][cur]]:K.y,pm=cur>0?[1,cur-1]:[0,11],pl=cur>0?MS[cur-1]+'/'+String(y1).slice(2):MS[11]+'/'+String(y0).slice(2);
   const ma_l=MS[cur]+'/'+String(y0).slice(2),ml=MS[cur]+'/'+String(y1).slice(2)+(K.partial&&cur===K.cur?' (parcial)':''),pc=(v,d=1)=>fmt(v*100,d)+'%';
   $('#kSub').textContent='Base: '+K.src+' · '+fmt(K.n)+' dias registrados ('+isoBR(n2i(K.first))+' a '+isoBR(n2i(K.last))+')'+(K.partial?' · '+y1+' parcial até '+isoBR(n2i(K.last)).slice(0,5):'');
@@ -1295,6 +1309,7 @@ function rpProd(r){
   const jd=PJ?(v=>v==null?null:v/(r.ce-r.s+1))(psum(r.s,r.ce,'tot')):null;
   const cards=[];
   const qa=qddAcc(r);if(qa)cards.push({qdd:qa,t:'QDD BIOGÁS',col:RC.amb});
+  {const pm=prMA(r.ce);if(pm&&pm.c!=null)cards.push({t:'Biometano (sem perdas)',v:pm.c,u:'mm³',mm:true,pn:pm.l,y:pm.y,p:pm.p,j:null,col:RC.amb})}
   cards.push({t:'Biometano Real Acumulado',v:ma.a.c,u:'mm³',mm:true,pn:ma.a.l,y:ma.a.y,p:ma.a.p,j:ma.ja&&ma.ja.v,col:RC.g2},
     {t:'Biometano Real Mês',v:ma.m.c,u:'mm³',mm:true,pn:ma.m.l,y:ma.m.y,p:ma.m.p,j:ma.jm&&ma.jm.v,col:RC.g2},
     {t:'Biometano Média Diária',v:c.media,u:'m³/dia',pn:'Mês',y:yy&&yy.n?yy.media:null,p:p.media,j:jd,col:RC.g2});
@@ -1385,7 +1400,7 @@ async function rpBuild(d){
   const c0=pptx.addSlide({masterName:'COVER'}),lc=fit(3.9,1.35);
   c0.addImage({data:logo,x:0.6+(4.3-lc.w)/2,y:0.6+(1.55-lc.h)/2,w:lc.w,h:lc.h});
   c0.addText('Análise de Desempenho e Performance da Produção',{x:0.6,y:2.9,w:12,h:1.3,fontSize:38,bold:true,color:'FFFFFF',fontFace:F,valign:'top'});
-  c0.addText('Relatório executivo · Produção, KPI’s, Ocorrências e Logística',{x:0.6,y:4.3,w:12,h:0.5,fontSize:20,color:RC.lg,fontFace:F});
+  c0.addText('Relatório executivo · Produção, KPI’s, Fatos Relevantes e Logística',{x:0.6,y:4.3,w:12,h:0.5,fontSize:20,color:RC.lg,fontFace:F});
   c0.addText('Emitido em '+dataS+' às '+horaS,{x:0.6,y:5.0,w:12,h:0.4,fontSize:14,color:'D7EBE0',fontFace:F});
   c0.addText('Gás Verde · Grupo Urca Energia',{x:0.6,y:6.95,w:8,h:0.5,fontSize:12,color:'D7EBE0',fontFace:F,valign:'middle'});
 
@@ -1455,7 +1470,7 @@ async function rpBuild(d){
   /* Ocorrências */
   const oc=d.oc;
   if(oc){
-    const so=slide('Ocorrências — Horas paradas e perda de produção','Janela: '+(oc.from?isoBR(oc.from)+' a '+isoBR(oc.to):'—')+' · '+fmt(oc.dias)+' dias analisados');
+    const so=slide('Fatos Relevantes — Horas paradas e perda de produção','Janela: '+(oc.from?isoBR(oc.from)+' a '+isoBR(oc.to):'—')+' · '+fmt(oc.dias)+' dias analisados');
     card(so,0.55,1.5,3.95,1.55,{t:'Horas paradas por ocorrência',v:fmt(oc.h,1),u:'h',pn:fmt(oc.n)+' ocorrências registradas',vc:RC.red,col:RC.red});
     card(so,4.69,1.5,3.95,1.55,{t:'Produção média de biometano por hora',v:fmt(oc.avgH,0),u:'m³/h',pn:fmt(oc.avgD,0)+' m³/dia (base 24 h)',col:RC.g2});
     card(so,8.83,1.5,3.95,1.55,{t:'Perda de produção estimada',v:fmt(oc.lost,0),u:'m³',pn:'horas paradas × produção média por hora',vc:'B8730A',col:RC.amb});
@@ -1498,7 +1513,7 @@ async function rpBuild(d){
 function repInfo(){
   const el=$('#repInfo');if(!el)return;
   const ok=(x,n)=>(x?'✓ ':'— ')+n;
-  el.textContent='Seções incluídas conforme os dados carregados: '+[ok(P,'Avanço Físico'),ok(true,'KPI’s'+(kpMap()?'':' (base do modelo)')),ok(P,'Ocorrências'),ok(Lg,'Logística')].join(' · ');
+  el.textContent='Seções incluídas conforme os dados carregados: '+[ok(P,'Avanço Físico'),ok(true,'KPI’s'+(kpMap()?'':' (base do modelo)')),ok(P,'Fatos Relevantes'),ok(Lg,'Logística')].join(' · ');
 }
 async function gerarHtml(){
   const st=$('#repSt'),btn=$('#repHtml');
@@ -1531,7 +1546,7 @@ async function gerarHtml(){
 .rp-tabs button{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--chip,var(--card));color:var(--ink);border-radius:999px;padding:6px 16px;cursor:pointer}
 .rp-tabs button.on{background:var(--g1);color:#fff;border-color:transparent}
 .rp-sec{display:none}.rp-sec.on{display:block}.rp-foot{padding:16px 20px;color:var(--muted);font-size:.8rem}.rp-note{margin:4px 2px 12px}
-.psub{position:static}.shell .content{max-width:100%}
+.psub{position:static}.hd{position:static}.fz{position:static}.shell .content{max-width:100%}
 @media print{.rp-tabs{display:none}.rp-sec{display:block!important;page-break-before:always}}
 </style></head><body>`+hd.outerHTML+'<nav class="rp-tabs" id="rpt">'+secs.map((x,i)=>'<button type="button" data-t="'+x.id+'"'+(i?'':' class="on"')+'>'+x.t+'</button>').join('')+'</nav><div class="shell"><div class="content"><main>'+secs.map((x,i)=>'<section class="rp-sec'+(i?'':' on')+'" id="rp-'+x.id+'">'+x.h+'</section>').join('')+'</main></div></div><div class="rp-foot">Relatório gerado em '+ts+(up?' · Dados atualizados: '+up:'')+'</div><script>(function(){var b=document.getElementById("rpt");function show(id){document.querySelectorAll(".rp-sec").forEach(function(s){s.classList.toggle("on",s.id==="rp-"+id)});b.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x.dataset.t===id)});window.scrollTo(0,0)}b.addEventListener("click",function(e){var t=e.target.closest("button");if(t)show(t.dataset.t)});document.addEventListener("click",function(e){var a=e.target.closest("a[href^=\'#\']");if(!a)return;e.preventDefault();var id=a.getAttribute("href").slice(1),el=document.getElementById("sec-"+id.replace(/^producao-/,""));if(el)el.scrollIntoView({behavior:"smooth"})})})()<\/script></body></html>';
     const name='Analise_Desempenho_Producao_'+now.getFullYear()+pad(now.getMonth()+1)+pad(now.getDate())+'.html',blob=new Blob([html],{type:'text/html'});
@@ -1608,6 +1623,12 @@ function drawFlow(r){
   }
   mk('c1',{type:'line',data:{labels:MS,datasets:dsets(ra,pa)},options:opt});
 }
+function prMA(E){
+  const Q=qddMap();if(!Q||!Q.size)return null;
+  const t=new Date(E*D),y=t.getUTCFullYear(),m=t.getUTCMonth(),d=t.getUTCDate(),U=(a,b,c)=>Date.UTC(a,b,c)/D;
+  const ss=(a,b)=>{let v=0,k=0;for(let n=a;n<=b;n++){const o=Q.get(n);if(o&&o.pr>0){v+=o.pr;k++}}return k?v:null};
+  return{c:ss(U(y,0,1),E),p:m>0?ss(U(y,0,1),U(y,m,1)-1):null,y:ss(U(y-1,0,1),U(y-1,m,d)),l:'Jan'+(m>0?'–'+MS[m]:'')+'/'+y}
+}
 function realMA(E){
   const t=new Date(E*D),y=t.getUTCFullYear(),m=t.getUTCMonth(),d=t.getUTCDate(),U=(a,b,c)=>Date.UTC(a,b,c)/D;
   const f0=Math.min(...P.keys()),ss=(a,b)=>{if(a<f0)return null;const rs=rng(P,a,b);return rs.length?rs.reduce((x,o)=>x+o.tot,0):null};
@@ -1623,7 +1644,7 @@ function drawProd(r,lb,nm,pl){
   const c=pst(r.s,r.ce),p=pst(r.ps,r.cpe),yy=r.ys!=null?pst(r.ys,r.cye):null,Y=k=>yy&&yy.n?yy[k]:null;
   const ma=realMA(r.ce),ba=bacum(r),jd=PJ?(v=>v==null?null:{v:v/(r.ce-r.s+1)})(psum(r.s,r.ce,'tot')):null;
   kpis2('#kp',[['Biometano Real Acumulado','m³',ma.a.c,ma.a.p,{two:1,pn:ma.a.l,mm:1},ma.a.y,ma.ja],['Biometano Real Mês','m³',ma.m.c,ma.m.p,{two:1,pn:ma.m.l,mm:1},ma.m.y,ma.jm],['Biometano Média Diária','m³/dia',c.media,p.media,{},Y('media'),jd]]);
-  {const qa=qddAcc(r),kpEl=$('#kp');if(qa){kpEl.insertAdjacentHTML('afterbegin',qddHtml(qa));kpEl.className='kpis k2 n'+kpEl.children.length}}
+  {const qa=qddAcc(r),kpEl=$('#kp');if(qa){kpEl.insertAdjacentHTML('afterbegin',qddHtml(qa));const pm=prMA(r.ce);let sp=0;if(pm&&pm.c!=null){sp=1;const dl=(a,b)=>a>0?`<span class="dl ${b>=a?'pos':'neg'}">${b>=a?'▲':'▼'} ${fmt((b/a-1)*100,1)}%</span>`:'';kpEl.children[0].insertAdjacentHTML('afterend',`<div class="card kpi2 bio qdd qsp"><div class="kl">BIOMETANO (SEM PERDAS)</div><div class="kb">${fmt(pm.c/1e6,2)} <small>mm³</small></div><div class="kp">${pm.l}</div><div class="qr" style="grid-template-columns:1fr 1fr"><div><span class="ql">Ano ${S.y-1}</span><b>${pm.y==null?'—':fmt(pm.y/1e6,2)}</b>${pm.y==null?'':dl(pm.y,pm.c)}</div><div><span class="ql">Anterior</span><b>${pm.p==null?'—':fmt(pm.p/1e6,2)}</b>${pm.p==null?'':dl(pm.p,pm.c)}</div></div></div>`)}kpEl.className='kpis k2 n'+kpEl.children.length+(sp?' wsp':'')}}
   drawFlow(r);
   const Qm=qddMap();
   if(Qm&&Qm.size){
@@ -1741,6 +1762,7 @@ $('#lg-f').onsubmit=async ev=>{ev.preventDefault();
   else{$('#lg-err').textContent='E-mail ou senha incorretos.';$('#lg-p').value='';$('#lg-p').focus()}};
 $('#lg-c').onclick=()=>{fecharLogin();history.replaceState(null,'',location.pathname+location.search+'#inicio');route()};
 $('#lg').addEventListener('keydown',e=>{if(e.key==='Escape')$('#lg-c').click()});
+(function(){const h=document.querySelector('header.hd'),sh=()=>document.documentElement.style.setProperty('--hdh',(h?h.offsetHeight:0)+'px');sh();try{new ResizeObserver(sh).observe(h)}catch(e){addEventListener('resize',sh)}})();
 (function(){const f=document.getElementById('fz');if(!f)return;const set=()=>document.documentElement.style.setProperty('--fzh',f.offsetHeight+'px');set();try{new ResizeObserver(set).observe(f)}catch(e){addEventListener('resize',set)}})();
 function route(){
   let pg;const h=location.hash.slice(1);pg=h.indexOf('producao')===0?'producao':h==='logistica'?'logistica':h==='dro'?'dro':h==='projecao'?'projecao':h==='upload'?'inicio':'hub';const sec=pg==='producao'&&h.length>9?h.slice(9):'',same=S.routed&&pg===S.page;
