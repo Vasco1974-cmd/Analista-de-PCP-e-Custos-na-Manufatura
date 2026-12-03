@@ -292,6 +292,7 @@ summary{cursor:pointer;font-weight:600}
 .lgb h2{margin:0}.lgb label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--muted)}
 .lgb input{font:inherit;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .lg-err{min-height:1.2em;color:var(--bad,#e5484d);font-size:.85rem}.lg-a{display:flex;gap:8px;justify-content:flex-end}
+.kq{display:flex;flex-wrap:wrap;gap:8px 18px;margin:6px 0 8px}.kq label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:.9rem;color:var(--ink)}.kq input{accent-color:var(--g1);width:16px;height:16px}
 .hub-t{margin:6px 0 14px}.hub{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;max-width:1200px}@media (max-width:900px){.hub{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
 .hub a{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-top:5px solid var(--g1);border-radius:14px;padding:16px 14px;min-height:118px}
 .hub a:hover{border-top-color:var(--g2);box-shadow:0 6px 18px rgba(0,0,0,.18);transform:translateY(-1px)}
@@ -394,15 +395,23 @@ summary{cursor:pointer;font-weight:600}
       <div class="kg" id="kEf"></div>
       <div class="ksec">Evolução mensal de eficiência</div>
       <div class="kc2">
-        <div class="card"><h3>Eficiência vs. sem perdas</h3><div class="ch"><canvas id="kg1"></canvas></div></div>
-        <div class="card"><h3>Rendimento volumétrico (biometano / biogás)</h3><div class="ch"><canvas id="kg2"></canvas></div></div>
-        <div class="card"><h3>Consumo específico (m³ biogás / m³ biometano)</h3><div class="ch"><canvas id="kg3"></canvas></div><p class="muted knote">Menor é melhor.</p></div>
+        <div class="card"><h3 id="kg1t">Eficiência vs. sem perdas</h3>
+          <div class="kq" id="ke" role="radiogroup" aria-label="Visão do gráfico de eficiência" data-noexp>
+            <label><input type="radio" name="ke" value="ef" checked> Eficiência vs. sem perdas</label>
+            <label><input type="radio" name="ke" value="rd"> Rendimento volumétrico</label>
+            <label><input type="radio" name="ke" value="cs"> Consumo específico</label>
+          </div><div class="ch"><canvas id="kg1"></canvas></div><p class="muted knote" id="kg1n" hidden>Menor é melhor.</p></div>
       </div>
       <div class="ksec" id="kH2"></div>
       <div class="kg" id="kQl"></div>
       <div class="ksec">Evolução mensal de qualidade</div>
       <div class="kc2">
-        <div class="card"><h3>Pureza média de CH₄ — GNV (%)</h3><div class="ch"><canvas id="kg4"></canvas></div></div>
+        <div class="card"><h3 id="kg4t">Pureza média de CH₄ — GNV (%)</h3>
+          <div class="kq" id="kq" role="radiogroup" aria-label="Visão do gráfico de qualidade" data-noexp>
+            <label><input type="radio" name="kq" value="pu" checked> Pureza CH₄ média (GNV)</label>
+            <label><input type="radio" name="kq" value="cf"> Conformidade CH₄ ≥ 95%</label>
+            <label><input type="radio" name="kq" value="n2"> Teor médio N₂ no biogás</label>
+          </div><div class="ch"><canvas id="kg4"></canvas></div></div>
       </div>
     </div>
     <div class="secw" id="sec-ocorrencias"><h2 class="st">Ocorrências</h2>
@@ -1230,6 +1239,8 @@ function kpiCompute(map,Y){
   const f=a=>({ef:a.en?a.es/a.en/100:(a.th?a.tb/a.th:null),rd:a.rn?a.rs/a.rn:(a.rb?a.rm/a.rb:null),cs:a.cn2?a.cs2/a.cn2:(a.rm?a.rb/a.rm:null),pu:a.pn?a.pb/a.pn:null,cf:a.pn?a.ok/a.pn:null,n2:a.nn?a.ns/a.nn/100:null});
   return{yrs,m:mo.map(r=>r.map(f)),y:yr.map(f),cur:lm,partial:dy.length?last<Date.UTC(ly,lm+1,0)/D:false,n:days.length,first:days[0],last:lastAll,src:(KP&&KP.size?(META.k&&META.k.f)||'planilha de KPI’s':'planilha de Produção (aba Real)')};
 }
+let KQ='pu',KE='ef';
+document.addEventListener('change',e=>{if(e.target.name==='kq'){KQ=e.target.value;drawKpi()}else if(e.target.name==='ke'){KE=e.target.value;drawKpi()}});
 function drawKpi(){
   const K=kpiGet(S.y),[y0,y1]=K.yrs,pmo=S.per==='mes',cur=pmo?S.m-1:K.cur,ys=pmo?[K.m[0][cur],K.m[1][cur]]:K.y,pm=cur>0?[1,cur-1]:[0,11],pl=cur>0?MS[cur-1]+'/'+String(y1).slice(2):MS[11]+'/'+String(y0).slice(2);
   const ma_l=MS[cur]+'/'+String(y0).slice(2),ml=MS[cur]+'/'+String(y1).slice(2)+(K.partial&&cur===K.cur?' (parcial)':''),pc=(v,d=1)=>fmt(v*100,d)+'%';
@@ -1250,13 +1261,17 @@ function drawKpi(){
     +card('Teor médio N₂ no biogás','n2',{fmt:pc,good:false,pp:true,fm:'N₂ médio = Σ %N₂ biogás diário ÷ nº de dias com leitura &gt; 0'});
   const lc=(id,k,o)=>{
     const ds=[0,1].map(yi=>({label:String(K.yrs[yi]),data:K.m[yi].map(x=>x[k]),borderColor:yi?cv('--g1'):cv('--cp'),backgroundColor:yi?cv('--g1'):cv('--cp'),pointBackgroundColor:yi?cv('--g1'):cv('--cp'),borderWidth:2.4,pointRadius:3.2,tension:0,spanGaps:false,noglow:true,lbl:true,lblSize:10,lblFmt:o.lf||o.f,lblColor:yi?cv('--g1'):cv('--muted')}));
-    if(o.ref)ds.push({label:'Limite '+o.ref+'%',data:Array(12).fill(o.ref),borderColor:cv('--bad'),borderDash:[5,4],borderWidth:1.6,pointRadius:0,noglow:true});
+    if(o.ref)ds.push({label:'Limite '+(o.rl||o.ref+'%'),data:Array(12).fill(o.ref),borderColor:cv('--bad'),borderDash:[5,4],borderWidth:1.6,pointRadius:0,noglow:true});
     mk(id,{type:'line',data:{labels:MS,datasets:ds},options:{layout:{padding:{top:14,right:8}},plugins:{legend:{position:'bottom',labels:{color:cv('--muted'),boxWidth:10,boxHeight:10,usePointStyle:true,pointStyle:'rectRounded'}},tooltip:{callbacks:{label:q=>' '+q.dataset.label+': '+o.f(q.parsed.y)}}},scales:{y:{suggestedMin:o.min,suggestedMax:o.max,ticks:{callback:v=>o.t(v)}},x:{grid:{display:false}}}}});
   };
-  lc('kg1','ef',{min:.5,max:.85,lf:v=>fmt(v*100,0)+'%',f:v=>pc(v),t:v=>fmt(v*100,0)+'%'});
-  lc('kg2','rd',{min:.25,max:.45,lf:v=>fmt(v*100,0)+'%',f:v=>pc(v),t:v=>fmt(v*100,0)+'%'});
-  lc('kg3','cs',{min:2.2,max:3.9,lf:v=>fmt(v,2),f:v=>fmt(v,2)+' m³/m³',t:v=>fmt(v,1)});
-  lc('kg4','pu',{min:94,max:96.5,ref:95,lf:v=>fmt(v,1)+'%',f:v=>fmt(v,2)+'%',t:v=>fmt(v,1)});
+  {const E={ef:{h:'Eficiência vs. sem perdas',o:{min:.5,max:.85,lf:v=>fmt(v*100,0)+'%',f:v=>pc(v),t:v=>fmt(v*100,0)+'%'}},
+    rd:{h:'Rendimento volumétrico (biometano / biogás)',o:{min:.25,max:.45,lf:v=>fmt(v*100,0)+'%',f:v=>pc(v),t:v=>fmt(v*100,0)+'%'}},
+    cs:{h:'Consumo específico (m³ biogás / m³ biometano)',o:{min:2.2,max:3.9,lf:v=>fmt(v,2),f:v=>fmt(v,2)+' m³/m³',t:v=>fmt(v,1)}}}[KE]||{};
+   document.querySelectorAll('#ke input').forEach(i=>i.checked=i.value===KE);$('#kg1t').textContent=E.h;$('#kg1n').hidden=KE!=='cs';lc('kg1',KE,E.o)}
+  {const Q={pu:{h:'Pureza média de CH₄ — GNV (%)',o:{min:94,max:96.5,ref:95,lf:v=>fmt(v,1)+'%',f:v=>fmt(v,2)+'%',t:v=>fmt(v,1)}},
+    cf:{h:'Conformidade CH₄ ≥ 95% — dias conformes (%)',o:{min:.65,max:1.05,ref:.95,rl:'95%',lf:v=>fmt(v*100,0)+'%',f:v=>pc(v),t:v=>v>1.001?'':fmt(v*100,0)+'%'}},
+    n2:{h:'Teor médio de N₂ no biogás (%)',o:{min:.05,max:.1,lf:v=>fmt(v*100,1)+'%',f:v=>pc(v,2),t:v=>fmt(v*100,1)+'%'}}}[KQ]||{};
+   document.querySelectorAll('#kq input').forEach(i=>i.checked=i.value===KQ);$('#kg4t').textContent=Q.h;lc('kg4',KQ,Q.o)}
 }
 /* ---------- Relatório executivo (.pptx) ---------- */
 const RC={g:'0B5A44',g2:'0B7A5C',lg:'7BEA6B',ink:'12291F',mut:'5A6F64',bad:'C0392B',good:'0B7A5C',blue:'1F9BD7',amb:'D98F00',ln:'D3DFD8',bgc:'F2F7F4',red:'E5192C',gr:'8A9A92'};
