@@ -404,6 +404,7 @@ summary{cursor:pointer;font-weight:600}
             <label><input type="radio" name="ke" value="ef" checked> Eficiência vs. sem perdas</label>
             <label><input type="radio" name="ke" value="rd"> Rendimento volumétrico</label>
             <label><input type="radio" name="ke" value="cs"> Consumo específico</label>
+            <label><input type="radio" name="ke" value="pp"> Perda de processo</label>
           </div><div class="ch"><canvas id="kg1"></canvas></div><p class="muted knote" id="kg1n" hidden>Menor é melhor.</p></div>
       </div>
       <div class="ksec" id="kH2"></div>
@@ -1247,6 +1248,7 @@ function mbCalc(a,b){
   for(let d=a;d<=b;d++){const q=Q.get(d),r=P.get(d);if(q&&r&&q.rg>1000&&q.pr>0&&r.tot>0){n++;e+=q.rg;pg+=q.pr;re+=r.tot}}
   return n?{n,e,pg,re,loss:pg-re,rest:e-pg}:null;
 }
+document.addEventListener('change',e=>{if(e.target.name==='kq'){KQ=e.target.value;drawKpi()}else if(e.target.name==='ke'){KE=e.target.value;drawKpi()}});
 function drawKpi(){
   const K=kpiGet(S.y),[y0,y1]=K.yrs,pmo=S.per==='mes',cur=pmo?S.m-1:K.cur,ys=pmo?[K.m[0][cur],K.m[1][cur]]:K.y,pm=cur>0?[1,cur-1]:[0,11],pl=cur>0?MS[cur-1]+'/'+String(y1).slice(2):MS[11]+'/'+String(y0).slice(2);
   const ma_l=MS[cur]+'/'+String(y0).slice(2),ml=MS[cur]+'/'+String(y1).slice(2)+(K.partial&&cur===K.cur?' (parcial)':''),pc=(v,d=1)=>fmt(v*100,d)+'%';
@@ -1273,6 +1275,7 @@ function drawKpi(){
   $('#kQl').innerHTML=card('Pureza CH₄ média (GNV)','pu',{div:100,fmt:v=>pc(v,2),good:true,pp:true,fm:'Pureza média = Σ %CH₄ GNV diário ÷ nº de dias válidos do período'})
     +card('Conformidade CH₄ ≥ 95%','cf',{fmt:pc,good:true,pp:true,fm:'Conformidade = Dias com CH₄ GNV ≥ 95% ÷ Total de dias válidos do período'})
     +card('Teor médio N₂ no biogás','n2',{fmt:pc,good:false,pp:true,fm:'N₂ médio = Σ %N₂ biogás diário ÷ nº de dias com leitura &gt; 0'});
+  [0,1].forEach(yi=>K.m[yi].forEach((x,mo)=>{const c=mbCalc(Date.UTC(K.yrs[yi],mo,1)/D,Date.UTC(K.yrs[yi],mo+1,0)/D);x.pp=c?c.loss/1e6:null}));
   const lc=(id,k,o)=>{
     const ds=[0,1].map(yi=>({label:String(K.yrs[yi]),data:K.m[yi].map(x=>x[k]),borderColor:yi?cv('--g1'):cv('--cp'),backgroundColor:yi?cv('--g1'):cv('--cp'),pointBackgroundColor:yi?cv('--g1'):cv('--cp'),borderWidth:2.4,pointRadius:3.2,tension:0,spanGaps:false,noglow:true,lbl:true,lblSize:10,lblFmt:o.lf||o.f,lblColor:yi?cv('--g1'):cv('--muted')}));
     if(o.ref)ds.push({label:'Limite '+(o.rl||o.ref+'%'),data:Array(12).fill(o.ref),borderColor:cv('--bad'),borderDash:[5,4],borderWidth:1.6,pointRadius:0,noglow:true});
@@ -1280,8 +1283,9 @@ function drawKpi(){
   };
   {const E={ef:{h:'Eficiência vs. sem perdas',o:{min:.5,max:.85,lf:v=>fmt(v*100,0)+'%',f:v=>pc(v),t:v=>fmt(v*100,0)+'%'}},
     rd:{h:'Rendimento volumétrico (biometano / biogás)',o:{min:.25,max:.45,lf:v=>fmt(v*100,0)+'%',f:v=>pc(v),t:v=>fmt(v*100,0)+'%'}},
-    cs:{h:'Consumo específico (m³ biogás / m³ biometano)',o:{min:2.2,max:3.9,lf:v=>fmt(v,2),f:v=>fmt(v,2)+' m³/m³',t:v=>fmt(v,1)}}}[KE]||{};
-   document.querySelectorAll('#ke input').forEach(i=>i.checked=i.value===KE);$('#kg1t').textContent=E.h;$('#kg1n').hidden=KE!=='cs';lc('kg1',KE,E.o)}
+    cs:{h:'Consumo específico (m³ biogás / m³ biometano)',o:{min:2.2,max:3.9,lf:v=>fmt(v,2),f:v=>fmt(v,2)+' m³/m³',t:v=>fmt(v,1)}},
+    pp:{h:'Perda de processo (mm³ · biometano teórico − real)',o:{min:0,lf:v=>fmt(v,2),f:v=>fmt(v,2)+' mm³',t:v=>fmt(v,1)}}}[KE]||{};
+   document.querySelectorAll('#ke input').forEach(i=>i.checked=i.value===KE);$('#kg1t').textContent=E.h;$('#kg1n').hidden=KE!=='cs'&&KE!=='pp';$('#kg1n').textContent=KE==='pp'?'Menor é melhor. Meses sem Regenera e progressão sem perdas lançados ficam sem ponto.':'Menor é melhor.';lc('kg1',KE,E.o)}
   {const Q={pu:{h:'Pureza média de CH₄ — GNV (%)',o:{min:94,max:96.5,ref:95,lf:v=>fmt(v,1)+'%',f:v=>fmt(v,2)+'%',t:v=>fmt(v,1)}},
     cf:{h:'Conformidade CH₄ ≥ 95% — dias conformes (%)',o:{min:.65,max:1.05,ref:.95,rl:'95%',lf:v=>fmt(v*100,0)+'%',f:v=>pc(v),t:v=>v>1.001?'':fmt(v*100,0)+'%'}},
     n2:{h:'Teor médio de N₂ no biogás (%)',o:{min:.05,max:.1,lf:v=>fmt(v*100,1)+'%',f:v=>pc(v,2),t:v=>fmt(v*100,1)+'%'}}}[KQ]||{};
